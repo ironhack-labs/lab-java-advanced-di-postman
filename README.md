@@ -82,7 +82,7 @@ Once you finish the assignment, submit a URL link to your repository or your pul
 - **Run and Validate:**
   - Use the Postman Collection Runner to execute your requests.
   - Test both the positive (discount applied) and negative (no discount) scenarios by toggling the property `feature.earlybird.enabled` and by varying the query parameters.
-
+  ![Captura de pantalla 2025-05-15 154412.png](capturas/Captura%20de%20pantalla%202025-05-15%20154412.png)
 <br />
 
 ### 3. Documentation in README.md
@@ -92,10 +92,13 @@ Update your repository’s `README.md` to include:
 - A brief explanation of your design choices for the **EarlyBirdDiscountService**.
 - Answers to:
   - Why did you choose constructor-based DI for this lab?
+    Porque hace más fácil probar el código y mantiene todo más organizado. Básicamente, le dices a cada parte del programa lo que necesita desde el principio en vez de que lo busque por su cuenta.
   - What advantages do Postman pre-request and post-response scripts offer for automated testing?
+    Los scripts antes de enviar la petición preparan todo lo necesario (como contraseñas). Los scripts después de recibir respuesta comprueban si todo salió bien. Esto permite hacer pruebas automáticas sin tener que revisar todo manualmente.
   - How does your application behave when the early bird feature is disabled?
+    Simplemente no te deja hacer reservas para días futuros. Te muestra un mensaje diciendo que solo puedes reservar para hoy. Todo lo demás sigue funcionando normal.
   - What are some challenges you faced when integrating advanced DI with API testing?
-
+    Fue complicado hacer que las pruebas funcionaran sin afectar al programa real. También fue difícil crear versiones falsas de bases de datos para las pruebas y evitar que las pruebas se mezclaran entre sí.
 <br />
 
 ## FAQs
