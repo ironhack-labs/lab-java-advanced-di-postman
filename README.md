@@ -68,9 +68,10 @@ Once you finish the assignment, submit a URL link to your repository or your pul
     - **URL:** `{{baseUrl}}/api/discount`
     - **Query Parameters:** Include parameters for `eventDate` and `bookingDate` (e.g., `eventDate=2025-06-30`, `bookingDate=2025-05-15`).
     - **Goal:** Verify that when `feature.earlybird.enabled` is `true`, the endpoint returns the correct discount message or value.
+    ![img.png](src/main/resources/static/img.png)
   - **Negative Test Request:**
     - Change the query parameters (e.g., booking closer to the event date) to test the edge cases, verifying that no discount is applied when appropriate.
-
+    ![img_1.png](src/main/resources/static/img_1.png)
 - **Add Scripts:**
 
   - **Pre-request Script:** (Optional) Log a message to indicate that the request is starting.
@@ -78,11 +79,13 @@ Once you finish the assignment, submit a URL link to your repository or your pul
     - The response status code.
     - That the response contains a discount value or message consistent with your business rules.
     - Optionally, log key output for debugging purposes.
+  
+    - ![img_2.png](src/main/resources/static/img_2.png)
 
 - **Run and Validate:**
   - Use the Postman Collection Runner to execute your requests.
   - Test both the positive (discount applied) and negative (no discount) scenarios by toggling the property `feature.earlybird.enabled` and by varying the query parameters.
-
+    ![img_3.png](src/main/resources/static/img_3.png)
 <br />
 
 ### 3. Documentation in README.md
@@ -91,10 +94,14 @@ Update your repository’s `README.md` to include:
 
 - A brief explanation of your design choices for the **EarlyBirdDiscountService**.
 - Answers to:
-  - Why did you choose constructor-based DI for this lab?
+  - Why did you choose constructor-based DI for this lab? 
+  - Para tener un mayor control del flujo y ciclo de vida de la app, ya que si se producen cambios o se quiere añadir lógica adicional es más sencillo de esta forma.
   - What advantages do Postman pre-request and post-response scripts offer for automated testing?
+  - Nos sirve para definir las expectativas de la respuesta a la request y poder validar el resultado conforme a las condiciones que, previamente, habíamos definido.
   - How does your application behave when the early bird feature is disabled?
+  - Reporta un código 503 de Service Unavailable.
   - What are some challenges you faced when integrating advanced DI with API testing?
+  - Es más complicado, pues dependemos del valor de una variable para que la request funcione. Si no está habilitada, no podemos hacer la request y, por tanto, no podemos testear el endpoint.
 
 <br />
 
