@@ -202,6 +202,6 @@ git push origin <branch_name>
 4)What are some challenges you faced when integrating advanced DI with API testing?
 
 1)I think this is the safest way to write a code and it is safer to test because we can easily swap the real service with the fake one
-3)It doesn't crash because i writed the code that prevents crash when the early bird feature is disabled:
+3)It doesn't crash because i wrote the code that prevents crash when the early bird feature is disabled:
 @Autowired(required==false)
 
