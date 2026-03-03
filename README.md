@@ -16,6 +16,121 @@ In this lab, you will build a more advanced Spring Boot application that conditi
 4. In the repository, create a Java project and add the code for the following prompts.
 
 <br />
+<br>
+Design Choices – EarlyBirdDiscountService
+
+The EarlyBirdDiscountService was designed as a dedicated service layer component to keep business logic separate from the controller.
+
+This decision was made to:
+
+Follow the Single Responsibility Principle
+
+Keep the controller lightweight and focused only on handling HTTP requests
+
+Improve maintainability and readability
+
+Make the discount logic easier to test independently
+
+The service calculates the number of days between the booking date and event date.
+If the booking is made 30 or more days in advance, a 20% discount is applied.
+
+Why Constructor-Based Dependency Injection?
+
+Constructor-based dependency injection was chosen because:
+
+It ensures all required dependencies are provided at object creation time
+
+It makes dependencies explicit and easier to understand
+
+It improves testability
+
+It follows Spring best practices
+
+It prevents null dependency issues
+
+Constructor injection also supports immutability, which leads to safer and cleaner code.
+
+Advantages of Postman Pre-request and Post-response Scripts
+
+Postman scripts improve automated API testing by:
+
+Allowing validation of response status codes
+
+Automatically checking response body content
+
+Logging request execution
+
+Supporting reusable testing logic across multiple requests
+
+Enabling negative test case verification
+
+Pre-request scripts help prepare and log request execution.
+Post-response scripts validate expected behavior automatically.
+
+This reduces manual testing effort and improves reliability.
+
+Behavior When the Early Bird Feature Is Disabled
+
+When feature.earlybird.enabled=false in application.properties:
+
+The service throws an exception
+
+The controller catches the exception
+
+The application returns HTTP 503 (Service Unavailable)
+
+A message is returned indicating that the early bird feature is disabled
+
+This ensures graceful and controlled error handling.
+
+Challenges Faced
+
+Some challenges encountered during development:
+
+Correctly configuring feature toggling using application properties
+
+Handling exceptions and mapping them to proper HTTP status codes
+
+Ensuring dependency injection was correctly recognized by Spring
+
+Integrating automated Postman scripts with feature-based behavior
+
+Testing both positive and negative scenarios effectively
+
+
+
+
+
+
+
+
+
+
+
+
+</br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Submission
 
@@ -47,6 +162,7 @@ Once you finish the assignment, submit a URL link to your repository or your pul
 
 - **Application Configuration:**
   - In your `application.properties` file, add the property `feature.earlybird.enabled` and set it to either `true` or `false`.
+
 
 <br />
 
